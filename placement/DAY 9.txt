@@ -1,0 +1,347 @@
+1)UPPERCASE:
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) 
+    {
+        Scanner obj = new Scanner(System.in);
+        String s=obj.nextLine();
+        String w[] =s.split(" ");
+        String ans = "";
+         for (int i = 0; i < w.length; i++) {
+            String word = w[i];
+            char ch[]= word.toCharArray();
+            if (ch.length >= 1) 
+                ch[0] = (char)(ch[0] - 32);
+            if (ch.length >= 2) 
+            ch[ch.length - 1] = (char)(ch[ch.length - 1] - 32);
+             ans+= new String(ch);
+            if (i != w.length - 1) 
+                ans += " ";  
+        }
+
+        System.out.println(ans);
+    }
+}
+
+
+2)TOGGLING THE STRING:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        char arr[] = s.toCharArray();
+        for (int i = 0; i < arr.length; i++) {
+            if(arr[i]>='a'&& arr[i]<='z')
+            {
+                arr[i]=(char)(arr[i] - 32);
+            }
+            else
+            {
+                arr[i]=(char)(arr[i] + 32);
+            }
+        }
+        String s1=new String(arr);
+        System.out.println(s1);
+    }
+}
+
+
+3)LINKED LIST:
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class Main {
+    Node first;
+
+    void insert(int value)//7
+    {
+        Node n = new Node(value);//4000
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void display() {
+        if (first == null) {
+            System.out.println("List is empty");
+            return;
+        }
+        Node temp = first;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner obj = new Scanner(System.in);
+        Main o1 = new Main();
+        
+        value = obj.nextInt();//5
+        while (value != -1)//6!=-1
+        {
+            o1.insert(value);//6
+            value = obj.nextInt();
+        }
+        o1.display();
+    }
+}
+
+
+
+4)LINKED LIST BY RECURSION:
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node first;
+
+    void insert(int value)//7
+    {
+        Node n = new Node(value);//4000
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void Rdisplay(Node temp) {
+        if(temp==null) {
+            if (first == null) 
+                System.out.println("List is empty");
+            return;
+        }
+        System.out.print(temp.data + " ");
+        Rdisplay(temp.next);
+        
+    }
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner sc = new Scanner(System.in);
+        Main obj = new Main();
+        
+        value = sc.nextInt();//5
+        while (value != -1)//6!=-1
+        {
+            obj.insert(value);//6
+            value = sc.nextInt();
+        }
+        obj.Rdisplay(obj.first);
+    }
+}
+
+
+
+5)SUM:
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node first;
+
+    void insert(int value)//7
+    {
+        Node n = new Node(value);//4000
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void count() {
+        if (first == null) {
+            System.out.println("List is empty");
+            return;
+        }
+        int sum=0;
+        Node temp = first;
+        while (temp != null) {
+            sum+=temp.data;
+            temp = temp.next;
+        }
+        System.out.print(sum);
+    }
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner obj = new Scanner(System.in);
+        Main o1 = new Main();
+        
+        value = obj.nextInt();//5
+        while (value != -1)//6!=-1
+        {
+            o1.insert(value);//6
+            value = obj.nextInt();
+        }
+        o1.count();
+    }
+}
+
+
+
+6)COUNT:
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node first;
+
+    void insert(int value)//7
+    {
+        Node n = new Node(value);//4000
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void sumnode() {
+        if (first == null) {
+            System.out.println("List is empty");
+            return;
+        }
+        int c=0;
+        Node temp = first;
+        while (temp != null) {
+            c++;
+            temp = temp.next;
+        }
+        System.out.print(c);
+    }
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner obj = new Scanner(System.in);
+        Main o1 = new Main();
+        
+        value = obj.nextInt();//5
+        while (value != -1)//6!=-1
+        {
+            o1.insert(value);//6
+            value = obj.nextInt();
+        }
+        o1.sumnode();
+    }
+}
+
+
+
+7)MAXIMUM IN LINKED LIST:
+import java.util.*;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node first;
+
+    void insert(int value)
+    {
+        Node n = new Node(value);
+        if (first == null)
+            first = n;
+        else {
+            Node temp = first;
+            while (temp.next != null) {
+                temp = temp.next;
+            }
+            temp.next = n;
+        }
+    }
+
+    void Maxnode() {
+        if (first == null) {
+            System.out.println("List is empty");
+            return;
+        }
+        int c=0;
+        Node temp = first;
+        int max=first.data;
+        while (temp != null) {
+            if(max<=temp.data)
+            {
+                max=temp.data;
+            }
+            temp = temp.next;
+        }
+        System.out.print(max);
+    }
+
+    public static void main(String args[])
+    {
+        int value;
+        Scanner obj = new Scanner(System.in);
+        Main o1 = new Main();
+        
+        value = obj.nextInt();
+        while (value != -1)
+        {
+            o1.insert(value);
+            value = obj.nextInt();
+        }
+        o1.Maxnode();
+    }
+}

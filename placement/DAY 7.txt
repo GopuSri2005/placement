@@ -1,0 +1,160 @@
+1)PERFECT NUMBER:
+import java.util.*;
+ class Main {
+    static void ps() {
+        int n,b,a;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        a=(int)Math.sqrt(n);
+        b=a*a;
+        if(n==b)
+        System.out.print("perfect square");
+        else
+        System.out.print("not a perfect square");
+    }
+    public static void main(String[] args) {
+        ps();
+    }
+}
+
+
+
+2)PRIME COUNT:
+import java.util.*;
+class Main {
+    static void prime(int a) {
+        int count=0,d;
+        while(a!=0) {
+            d=a%10;
+            if(d==2 || d==3 || d==5 || d==7)
+            count++;
+            a=a/10;
+        }
+        System.out.print(count);
+    }
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        prime(n);
+    }
+}
+
+
+3)PRIME NUMBER OR NOT:
+import java.util.*;
+class Main {
+    static int pri() {
+        int n,count=0;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        if(n<=1)
+        return 0;
+        else {
+            for(int i=2;i<=Math.sqrt(n);i++) {
+                if(n%i==0) {
+                    count++;
+                    break;
+                }
+            }
+        }
+        return count;
+    }
+    public static void main(String[] args) {
+        int count=pri();
+        if(count==0)
+        System.out.print("prime");
+        else
+        System.out.print("not prime");
+    }
+}
+
+
+
+4)PRIME RANGE:
+import java.util.*;
+class Main {
+    static int pc(int s, int e) {
+        int count = 0;
+        for (int i = s; i <= e; i++) {
+            if (i <= 1)
+                continue;
+             int c = 1;  
+             for (int j = 2; j <= Math.sqrt(i); j++) {
+                if (i % j == 0) {
+                    c = 0; 
+                    break;
+                }
+            }
+            if(c == 1)
+            count++;
+        }
+        return count;
+    }
+
+    public static void main(String args[])
+    {
+        Scanner obj = new Scanner(System.in);
+        int s = obj.nextInt();
+        int e = obj.nextInt();
+        int ans = pc(s, e);
+        System.out.print(ans);
+    }
+}
+
+
+
+5)LCM:
+import java.util.*;
+class Main {
+    static int pc(int n1, int n2) {
+        int gcd=0,lcm;
+        for (int i = 1; i <= n1; i++) {
+            if(n1%i==0 && n2%i==0) {
+                gcd=i;
+            }
+        }
+        lcm=(n1*n2)/gcd;
+        return lcm;
+    }
+    public static void main(String args[])
+    {
+        Scanner obj = new Scanner(System.in);
+        int n1 = obj.nextInt();
+        int n2 = obj.nextInt();
+        int lcm = pc(n1, n2);
+        System.out.print(lcm);
+    }
+}
+
+
+6)SWAP ADJACENT:
+import java.util.*;
+class Main 
+{
+
+    static int[] SA(int arr[]) 
+    {
+        for (int i =0; i<arr.length - 1;i+=2)
+        {
+            int temp = arr[i];
+            arr[i] = arr[i + 1];
+            arr[i + 1] = temp;
+        }
+        return arr; 
+    }
+
+    public static void main(String[] args) {
+        Scanner obj = new Scanner(System.in);
+        int n=obj.nextInt();
+
+        int arr[]= new int[n];
+        for (int i =0; i< n; i++)
+            arr[i] = obj.nextInt();
+         int ans[]= SA(arr);
+         for (int i=0;i<ans.length;i++)
+        {
+            System.out.print(ans[i] + " ");
+        }
+    }
+}

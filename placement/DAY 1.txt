@@ -1,0 +1,27 @@
+1)import java.util.*;
+public class    Main {
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        if (n<0 || n>255)
+        System.out.print("Ivalid ascii value");
+        else
+        System.out.print((char)n);
+    }
+}
+
+
+
+2)import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        if(n%400==0 || n%100!=0 && n%4==0)
+        System.out.print("Leap year");
+        else 
+        System.out.print("Not a leap year");
+    }
+}

@@ -1,0 +1,142 @@
+1)SWAPPING:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int a,b;
+        Scanner sc=new Scanner(System.in);
+        a=sc.nextInt();
+        b=sc.nextInt();
+        System.out.println("Before swapping: "+a+" "+b);
+        a=a^b;
+        b=a^b;
+        a=a^b;
+        System.out.println("After swapping: "+a+" "+b);
+    }
+}
+
+
+2)COLLECTION:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <String> obj=new ArrayList();
+        obj.add("hey");
+        obj.add("hii");
+        System.out.print(obj);
+    }
+}
+
+
+
+3)ELEMENT IS PRESENT OR NOT:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i,k;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        k=sc.nextInt();
+        if(obj.contains(k))
+        System.out.print("found");
+        else
+        System.out.print("not found");
+    }
+}
+
+
+
+4)STRING COLLECTION:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <String> obj=new ArrayList<>();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        sc.nextLine();
+        sc.nextLine();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextLine());kk
+        }
+        System.out.print(obj);
+    }
+}
+
+
+
+5)REMOVE ELEMENTS:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        obj.remove(3);
+        System.out.print(obj);
+    }
+}
+
+
+
+6)REPLACE:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        int ind=sc.nextInt();
+        int ele=sc.nextInt();
+        obj.set(ind,ele);
+        System.out.print(obj);
+    }
+}
+
+
+
+7)SORTINGimport java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        Collections.sort(obj);
+        System.out.print(obj);
+    }
+}
+
+
+
+8)ADD ELEMENTS:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        int ind=sc.nextInt();
+        int ele=sc.nextInt();
+        obj.add(ind,ele);
+        System.out.print(obj);
+    }
+}

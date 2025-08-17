@@ -1,0 +1,392 @@
+1)LEFT ROTATE:
+import java.util.*;
+class Main {
+    static void rotate(int[] nums,int k) {
+        int s=0;int e=nums.length-1;
+        k=k%nums.length;
+        reverse(nums,0,k-1);
+        reverse(nums ,k,nums.length-1);
+        reverse(nums,0,nums.length-1);
+        for(int i=0;i<nums.length;i++) {
+            System.out.print(nums[i]+" ");
+        }
+    }
+    static void reverse(int[] nums,int s,int e) {
+        while(s<e) {
+            int temp=nums[s];
+            nums[s]=nums[e];
+            nums[e]=temp;
+            s++;
+            e--;
+        }
+    }
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        int nums[]=new int[n];
+        for(int i=0;i<nums.length;i++) {
+            nums[i]=sc.nextInt();
+        }
+        int k=sc.nextInt();
+        rotate(nums,k);
+    }
+}
+
+
+2)RIGHT ROTATE:
+import java.util.*;
+class Main {
+    static void rotate(int[] nums,int k) {
+        int s=0;int e=nums.length-1;
+        k=k%nums.length;
+        reverse(nums,0,nums.length-1);
+        reverse(nums,0,k-1);
+        reverse(nums ,k,nums.length-1);
+        for(int i=0;i<nums.length;i++) {
+            System.out.print(nums[i]+" ");
+        }
+    }
+    static void reverse(int[] nums,int s,int e) {
+        while(s<e) {
+            int temp=nums[s];
+            nums[s]=nums[e];
+            nums[e]=temp;
+            s++;
+            e--;
+        }
+    }
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        int nums[]=new int[n];
+        for(int i=0;i<nums.length;i++) {
+            nums[i]=sc.nextInt();
+        }
+        int k=sc.nextInt();
+        rotate(nums,k);
+    }
+}
+
+
+
+3)STACK IN LINKEDLIST:
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Stack {
+    private Node top;
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
+    public boolean push(int value) {
+        Node n = new Node(value);
+        n.next = top;
+        top = n;
+        return true;
+    }
+
+    public int pop() {
+        if (isEmpty()) {
+            return -1;
+        }
+        int value = top.data;
+        top = top.next;
+        return value;
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return top.data;
+    }
+
+    public void display() {
+        if (isEmpty()) {
+            System.out.println("Stack is empty");
+            return;
+        }
+        Node temp = top;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Stack stack = new Stack();
+        Scanner obj = new Scanner(System.in);
+        int choice, value;
+
+        while (true) {
+
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            
+            choice = obj.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value to push: ");
+                    value = obj.nextInt();
+                    stack.push(value);
+                    System.out.println(value + " pushed onto stack.");
+                    break;
+
+                case 2:
+                    value = stack.pop();
+                    if (value == -1)
+                        System.out.println("Stack Underflow.");
+                    else
+                        System.out.println(value);
+                    break;
+
+                case 3:
+                    value = stack.peek();
+                    if (value == -1)
+                        System.out.println("Stack is empty.");
+                    else
+                        System.out.println(value);
+                    break;
+
+                case 4:
+                    stack.display();
+                    break;
+
+                case 5:
+                    obj.close();
+                    System.out.println("Exiting program");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
+
+
+
+4)UNDO IN STACK:
+import java.util.Scanner;
+class CStack {
+    int top;
+    char stack[];
+    CStack(int s) {
+        stack = new char[s];
+        top = -1;
+    }
+    void push(char c) //h
+    {
+        stack[++top] = c;
+    }
+    char pop() {
+        return stack[top--];
+    }
+    boolean isEmpty() {
+        return top == -1;
+    }
+}
+class Main {
+    static String rStack(String str) //olleh
+    {
+        CStack stack = new CStack(str.length());//
+        for (int i = 0; i < str.length(); i++) //i=0
+        {
+            stack.push(str.charAt(i));//h
+        }
+        String r = "";
+        while (!stack.isEmpty()) {
+            r += stack.pop();
+        }
+        return r;
+    }
+    public static void main(String[] args) {
+        Scanner obj = new Scanner(System.in);
+        String org = obj.nextLine();//hello
+        String rev = rStack(org);
+        String undo = rStack(rev);
+        System.out.println(undo);
+    }
+}
+
+
+
+5)UNDO IN LINKEDLIST:
+import java.util.Scanner;
+class Node 
+{
+    char data;
+    Node next;
+    Node(char data) 
+    {
+        this.data = data;
+        this.next = null;
+    }
+}
+class LLStack 
+{
+    Node top;
+    LLStack() 
+    {
+        top = null;
+    }
+    void push(char c) 
+    {
+        Node n = new Node(c);
+        n.next = top;
+        top = n;
+    }
+    char pop() 
+    {
+        if (top == null) 
+        {
+            return '\0';
+        }
+        char value = top.data;
+        top = top.next;
+        return value;
+    }
+    boolean isEmpty() 
+    {
+        return top == null;
+    }
+}
+class Main 
+{
+    static String revS(String str) 
+    {
+        LLStack stack = new LLStack();
+        for (int i = 0; i < str.length(); i++) 
+        {
+            stack.push(str.charAt(i));
+        }
+        String r = "";
+        while (!stack.isEmpty())
+        {
+            r += stack.pop();
+        }
+        return r;
+    }
+    public static void main(String[] args) 
+    {
+        Scanner obj = new Scanner(System.in);
+        String org = obj.nextLine();
+        String rev = revS(org);
+        System.out.println(rev);
+        String undone = revS(rev);
+        System.out.println(undone);
+    }
+}
+
+
+6)QUEUE:
+import java.util.Scanner;
+
+class NQueue {
+    int front, rear;
+    int n;
+    int queue[];
+
+    NQueue(int n) {
+        this.n = n;
+        queue = new int[n];
+        front = 0;
+        rear = -1;
+    }
+
+    void enqueue(int data) 
+    {
+        if (rear == n - 1) { 
+            System.out.println("Queue is full");
+            return;
+        }
+        rear++;
+        queue[rear] = data;
+    }
+
+    int dequeue() {
+        if (front > rear)
+        {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+        return queue[front++];
+    }
+
+    void display() {
+        if (front > rear)
+        {
+            System.out.println("Queue is empty");
+            return;
+        }
+        for (int i = front; i <= rear; i++) {
+            System.out.print(queue[i] + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Scanner obj = new Scanner(System.in);
+        int n = obj.nextInt();
+
+        NQueue q = new NQueue(n);
+
+        while (true) 
+        {
+            System.out.println("\n1. Enqueue");
+            System.out.println("2. Dequeue");
+            System.out.println("3. Display");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            int choice = obj.nextInt();
+
+            switch (choice)
+            {
+                case 1:
+                    System.out.print("Enter value to enqueue: ");
+                    int val = obj.nextInt();
+                    q.enqueue(val);
+                    break;
+                case 2:
+                    int removed = q.dequeue();
+                    if (removed != -1) {
+                        System.out.println(removed);
+                    }
+                    break;
+                case 3:
+                    q.display();
+                    break;
+                case 4:
+                    System.out.println("Exiting");
+                    return;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+    }
+}
+

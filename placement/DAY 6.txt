@@ -1,0 +1,223 @@
+1)PERFECT NUMBER:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n,f,sum=0;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(int i=1;i<=n/2;i++) {
+            if(n%i==0) {
+                f=i;
+                sum=sum+f;
+            }
+        }
+        if(n==sum) 
+        System.out.print("perfect number");
+        else
+        System.out.print("not a perfect number");
+    }
+}
+
+
+2)STRONG NUMBER:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n,a,d,fact,sum=0;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        a=n;
+        while(n!=0) {
+            d=n%10;
+            fact=1;
+            for(int i=1;i<=d;i++) {
+                fact=fact*i;
+            }
+            sum=sum+fact;
+            n=n/10;
+        }
+        if(a==sum) 
+        System.out.print("strong number");
+        else
+        System.out.print("not a strong number");
+    }
+}
+
+
+
+3)ADAM NUMBER:
+import java.util.*;
+class Main 
+{
+    public static void main(String args[])
+    {
+        int n,sn,rn=0,d,srn,rsrn=0;
+        Scanner obj=new Scanner(System.in);
+        n=obj.nextInt();
+        sn=n*n;
+        while(n!=0)
+        {
+            d=n%10;
+            rn=rn*10+d;
+            n/=10;
+        }
+        srn=rn*rn;
+        while(srn!=0)
+        {
+            d=srn%10;
+            rsrn=rsrn*10+d;
+            srn/=10;
+        }
+        if(rsrn==sn)
+        System.out.print("Adam no");
+        else
+         System.out.print("Not an Adam no");
+        
+
+    }
+}
+
+
+
+4)AMSTRONG NUMBER:
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int temp = n;
+        int temp1=n;
+        int c=0;
+        while(n>0)
+        {
+            n/=10;
+            c++;
+        }
+        int sum=0;
+        while(temp1>0)
+    {
+        int l = temp1%10;
+        sum+=(int)Math.pow(l,c);
+        temp1/=10;
+    }
+    if(sum==temp)
+    {
+        System.out.println("Armstrong number");
+    }
+    else
+    System.out.println("Not armstrong Number");
+    }
+}
+
+
+5)HARSHAD NUMBER:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n,d,sum=0;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        int a=n;
+        while(n!=0) {
+            d=n%10;
+            sum=sum+d;
+            n=n/10;
+        }
+        if(a%sum==0)
+        System.out.print("Harshad number");
+        else
+        System.out.print("not a harshad number");
+    }
+}
+
+
+
+6)ABUNDANT NUMBER:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n,d,sum=0;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        int a=n;
+        for(int i=1;i<=n/2;i++) {
+            if(n%i==0) {
+                sum=sum+i;
+            }
+        }
+        if(sum>a)
+        System.out.print("abundant number");
+        else
+        System.out.print("not a abundant number");
+    }
+}
+
+
+7)2D ARRAY:
+import java.util.*;
+class Main {
+    public static void main(String[] args){
+        int n,m,i,j;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        m=sc.nextInt();
+        int a[][]=new int[n][m];
+        for(i=0;i<n;i++,System.out.println())
+        {
+            for(j=0;j<m;j++) {
+                a[i][j]=sc.nextInt();
+                System.out.print(a[i][j]+" ");
+            }
+        }
+    }
+}
+
+
+8)DIAGONAL ELEMENTS:
+import java.util.*;
+class Main{
+public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int a[][]=new int[n][m];
+        int i,j=0;
+        for( i=0;i<n;i++){
+            for( j=0;j<m;j++){
+                a[i][j]=sc.nextInt();
+            }
+        }
+        for( i=0;i<n;i++){
+             System.out.print(a[i][i]+" ");   
+        }System.out.println();
+        for( i=0;i<n;i++){
+            
+             System.out.print(a[i][n-1-i]+" ");   
+        }
+    }
+}
+
+
+
+9)AVERAGE NUMBER:
+import java.util.*;
+class Main{
+public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int a[][]=new int[n][m];
+        int i,j=0,sum=0,c=0,avg=0;
+        for( i=0;i<n;i++){
+            for( j=0;j<m;j++){
+                a[i][j]=sc.nextInt();
+                if(a[i][j]%2==0 && a[i][j]%3==0) {
+                    c++;
+                    sum=sum+a[i][j];
+                }
+            }
+        }
+        avg=sum/c;
+        System.out.print(avg);
+    }
+}

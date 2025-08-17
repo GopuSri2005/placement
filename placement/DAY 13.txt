@@ -1,0 +1,63 @@
+1)BINARY SERACH
+import java.util.Arrays;
+import java.util.Scanner;
+class Main 
+{
+    public static void main(String[] args)
+    {
+        Scanner obj = new Scanner(System.in);
+        int n = obj.nextInt();
+        int arr[] = new int[n];
+        
+        for (int i = 0; i < n; i++) {
+            arr[i] = obj.nextInt();
+        }
+        Arrays.sort(arr);
+        int target = obj.nextInt();
+        int l = 0, r = n - 1;
+        int result = -1;
+        while (l <= r) {
+            int mid = (l + r) / 2;
+             if (arr[mid] == target) {
+                result = mid;
+                break;
+            } else if (arr[mid] < target) {
+                l = mid + 1;
+            } else {
+                r = mid - 1;
+            }
+        }
+         System.out.println(result);
+    }
+}
+
+
+
+2)MAXIMUM:
+class Main {
+    public int maxArea(int[] height) {
+        int l = 0;//l=0
+        int r = height.length - 1;
+        int max = 0;//0
+
+        while (l < r)
+         {
+            int wid = r - l;//6
+            int minh = Math.min(height[l], height[r]);
+            int ca = minh * wid;//48
+
+            if (ca > max)
+             {
+                max = ca;
+            }
+            if (height[l] < height[r])
+            {
+                l++;
+            } else {
+                r--;
+            }
+        }
+
+        return max;
+    }
+}

@@ -1,0 +1,275 @@
+1)BINARY:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(int i=0;i<=n;i++) {
+            for(int j=0;j<=n;j++) {
+                System.out.print(i+""+j);
+                System.out.println(" ");
+            }
+        }
+    }
+}
+
+
+
+2)STAR:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n,row,col;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=0;col<=row;col++) {
+                System.out.print(" ");
+            }
+            for(col=0;col<n;col++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+3)12345 & 54321 STAR:
+import java.util.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        int n,row,col;
+        Scanner obj=new Scanner(System.in);
+        n=obj.nextInt();
+        for( row=0;row<n;row++){
+            for( col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+        for( row=0;row<n;row++){
+            for( col=1;col<n-row;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+    }
+}
+
+
+4)STAR PATTERN:
+import java.util.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        int n,row,col;
+        Scanner obj=new Scanner(System.in);
+        n=obj.nextInt();
+        for( row=0;row<n;row++){
+            for( col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+        for( row=0;row<n;row++){
+            for( col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+    }
+}
+
+
+
+5)BUTTERFLY PATTERN:
+import java.util.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        int n,row,col;
+        Scanner obj=new Scanner(System.in);
+        n=obj.nextInt();
+        for( row=0;row<n;row++){
+            for( col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+        for( row=0;row<n;row++){
+            for( col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            System.out.println(" ");
+        }
+    }
+}
+
+
+
+6)SANDTIME:
+import java.util.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        int n,row,col;
+        Scanner obj=new Scanner(System.in);
+        n=obj.nextInt();
+        for( row=0;row<n-1;row++){
+            for( col=0;col<=row;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print(" ");
+            }
+            System.out.println(" ");
+        }
+        for( row=0;row<n;row++){
+            for( col=0;col<n-row-1;col++){
+                System.out.print(" ");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<=row;col++){
+                System.out.print("*");
+            }
+            for(col=0;col<n-row-1;col++){
+                System.out.print(" ");
+            }
+            System.out.println(" ");
+        }
+    }
+}
+
+
+
+7)NUMBER PATTERN:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n,row,col;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=0;col<n;col++) {
+                System.out.print(row+1);
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+8)NUMBER PATTERN 2:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n,row,col;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=0;col<=row;col++) {
+                System.out.print(row+1);
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+
+9)NUMBER PATTERN 3:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n,row,col;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=1;col<=n;col++) {
+                System.out.print(col);
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+10)NUMBER PATTERN 4:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n,row,col;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=0;col<=row;col++) {
+                System.out.print(col+1);
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+
+11)NUMBER PATTERN 5:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int n,row,col,c=01;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(row=0;row<n;row++) {
+            for(col=0;col<n;col++) {
+                System.out.printf("%02d ",c++);
+            }
+            System.out.println();
+        }
+    }
+}
+

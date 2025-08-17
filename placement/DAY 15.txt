@@ -1,0 +1,206 @@
+1)FIZZBUZZ:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <String> obj=new ArrayList<>();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        sc.nextLine();
+        sc.nextLine();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextLine());kk
+        }
+        System.out.print(obj);
+    }
+}
+
+
+
+2)LINKEDLIST IN COLLECTION:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        obj.remove(3);
+        System.out.print(obj);
+    }
+}
+
+
+
+3)STACK IN COLLECTION:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        int ind=sc.nextInt();
+        int ele=sc.nextInt();
+        obj.set(ind,ele);
+        System.out.print(obj);
+    }
+}
+}
+
+
+
+4)QUEUE IN COLLECTION:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        Collections.sort(obj);
+        System.out.print(obj);
+    }
+}
+
+
+
+5)VECTOR:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        int ind=sc.nextInt();
+        int ele=sc.nextInt();
+        obj.add(ind,ele);
+        System.out.print(obj);
+    }
+}
+
+
+6)PRIORITY QUEUE:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        ArrayList <Integer> obj=new ArrayList();
+        int n,i;
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        for(i=0;i<n;i++) {
+            obj.add(sc.nextInt());
+        }
+        int ind=sc.nextInt();
+        int ele=sc.nextInt();
+        obj.add(ind,ele);
+        System.out.print(obj);
+    }
+}
+
+
+
+7)PREORDER:
+class Node 
+{
+    String data;
+    Node left, right;
+    Node(String data)
+    {
+        this.data = data;
+        left = right = null;
+    }
+}
+class Main  
+{
+    static void preorder(Node node) {
+        if (node != null) {
+            System.out.print(node.data + " ");
+            preorder(node.left);
+            preorder(node.right);
+        }
+    }
+    public static void main(String[] args) 
+    {
+        Node root = new Node("CEO");
+        root.left = new Node("Manager 1");
+        root.right = new Node("Manager 2");
+        root.left.left = new Node("Employee A");
+        root.left.right = new Node("Employee B");
+        preorder(root);
+    }
+}
+
+
+
+8)POSTORDER:
+class Node
+{
+    String data;
+    Node left, right;
+    Node(String data) {
+        this.data = data;
+        left = right = null;
+    }
+}
+class Main {
+    static void postorder(Node node) 
+    {
+        if (node != null) {
+            postorder(node.left);
+            postorder(node.right);
+            System.out.print(node.data + " ");
+        }
+    }
+    public static void main(String[] args) {
+        Node root = new Node("CEO");
+        root.left = new Node("Manager 1");
+        root.right = new Node("Manager 2");
+        root.left.left = new Node("Employee A");
+        root.left.right = new Node("Employee B");
+        postorder(root);
+    }
+}
+
+
+9)INORDER:
+class Node 
+{
+    String data;
+    Node left, right;
+    Node(String data) {
+        this.data = data;
+        left = right = null;
+    }
+}
+class Main 
+{
+    static void inorder(Node node) {
+        if (node != null) {
+            inorder(node.left);               
+            System.out.print(node.data + " ");  
+            inorder(node.right);              
+        }
+    }
+    public static void main(String[] args) {
+        Node root = new Node("CEO");
+        root.left = new Node("Manager 1");
+        root.right = new Node("Manager 2");
+        root.left.left = new Node("Employee A");
+        root.left.right = new Node("Employee B");
+        inorder(root);
+    }
+}
